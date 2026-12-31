@@ -1,12 +1,13 @@
 [package]
 name = "gpowl"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2021"
 rust-version = "1.95"
+authors = ["Hadi Cahyadi <cumulus13@gmail.com>"]
 description = "htop for GPUs: cross-platform terminal UI and web dashboard for NVIDIA, AMD, Intel and Apple GPUs"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/OWNER/gpowl"
-homepage = "https://github.com/OWNER/gpowl"
+repository = "https://github.com/cumulus13/gpowl"
+homepage = "https://github.com/cumulus13/gpowl"
 documentation = "https://docs.rs/gpowl"
 readme = "README.md"
 keywords = ["gpu", "monitor", "htop", "tui", "nvidia"]

@@ -18,7 +18,7 @@ Without the web server: add `--no-default-features --features nvidia`.
 
 ## From source
 
-    git clone https://github.com/OWNER/gpowl
+    git clone https://github.com/cumulus13/gpowl
     cd gpowl
     cargo install --path . --locked
 
@@ -33,7 +33,7 @@ Archives are published for x86_64 and arm64 on Windows, Linux (glibc 2.35+) and 
     # Linux / macOS
     sha256sum -c SHA256SUMS --ignore-missing
     # Build provenance (GitHub CLI)
-    gh attestation verify <archive> --repo OWNER/gpowl
+    gh attestation verify <archive> --repo cumulus13/gpowl
 
 Binaries are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn.
 
