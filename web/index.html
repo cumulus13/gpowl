@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gpowl — GPU monitor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='16' r='7' fill='%23f2b134'/%3E%3Ccircle cx='23' cy='16' r='7' fill='%234fc3c9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="eyes" aria-hidden="true"><i></i><i></i></span><h1>gpowl</h1></div>
+  <p id="machine"></p>
+  <p id="status" role="status">Connecting…</p>
+  <label class="theme">Theme
+    <select id="theme"><option value="auto">System</option><option value="dark">Dark</option><option value="light">Light</option></select>
+  </label>
+</header>
+<main>
+  <form id="auth" hidden>
+    <h2>This dashboard needs a token</h2>
+    <p>Enter the token that <code>gpowl serve</code> was started with.</p>
+    <input id="token" type="password" autocomplete="current-password" aria-label="Access token" required>
+    <button>Connect</button>
+    <p id="auth-error" class="bad"></p>
+  </form>
+  <div id="notices" aria-live="polite"></div>
+  <div id="gpus"></div>
+  <section id="processes" hidden>
+    <div class="bar">
+      <h2>Processes</h2>
+      <input id="filter" type="search" placeholder="Filter by name or PID" aria-label="Filter processes">
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th><button data-sort="gpu">GPU</button></th>
+          <th><button data-sort="pid">PID</button></th>
+          <th><button data-sort="name">Process</button></th>
+          <th><button data-sort="user">User</button></th>
+          <th><button data-sort="kind">Type</button></th>
+          <th class="num"><button data-sort="memory_bytes">Memory</button></th>
+          <th class="num"><button data-sort="gpu_percent">Usage</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" hidden>No matching processes. Some platforms only list other users’ processes when gpowl runs with elevated rights.</p>
+  </section>
+</main>
+</body>
+</html>

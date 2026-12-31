@@ -1,0 +1,18 @@
+# Copy to /etc/systemd/system/. Put GPOWL_TOKEN=... in /etc/gpowl.env (mode 0600) if exposed.
+[Unit]
+Description=gpowl GPU dashboard
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/gpowl serve
+EnvironmentFile=-/etc/gpowl.env
+DynamicUser=yes
+SupplementaryGroups=video render
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
