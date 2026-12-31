@@ -20,12 +20,16 @@ jobs:
 
   ci:
     needs: verify
+    permissions:
+      contents: write
     uses: ./.github/workflows/ci.yml
 
   build:
     needs: ci
+    if: ${{ !cancelled() }}
     name: Build ${{ matrix.target }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { target: x86_64-pc-windows-msvc, os: windows-latest }
@@ -41,6 +45,8 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.ci.outputs.ref || github.ref }}
       - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
       - run: cargo +stable build --release --target ${{ matrix.target }}
       - name: Package
@@ -72,6 +78,7 @@ jobs:
 
   github-release:
     needs: build
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -81,16 +88,26 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Checksums
-        run: cd dist && sha256sum gpowl-* > SHA256SUMS
+        id: check
+        run: |
+          if [ -d dist ] && compgen -G "dist/gpowl-*" > /dev/null; then
+            cd dist
+            sha256sum gpowl-* > SHA256SUMS
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Tidak ada artifak gpowl-* yang tersedia untuk dirilis."
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: softprops/action-gh-release@v3
+        if: steps.check.outputs.has_files == 'true'
         with:
           files: dist/*
           generate_release_notes: true
           fail_on_unmatched_files: true
 
   crates-io:
-    needs: github-release
-    if: always()
+    needs: [verify, ci, github-release]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     environment: release
     permissions:
@@ -98,6 +115,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.ci.outputs.ref || github.ref }}
       - run: rustup toolchain install stable --profile minimal
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth

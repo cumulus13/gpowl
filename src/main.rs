@@ -1,7 +1,7 @@
 use anyhow::{bail, Context};
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
-use clap_version_flag::colorful_version;
 use clap_color_help::default_styles;
+use clap_version_flag::colorful_version;
 use gpowl::config::{Config, ThemeName};
 use gpowl::sampler::{Collector, Sampler};
 use gpowl::{backend, export, tui};
